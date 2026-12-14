@@ -953,6 +953,9 @@ components:
         application/vnd.sdmx.structure+json;version=2.1.0:
           schema:
             type: string
+        application/vnd.sdmx.schema+json;version=2.0.0:
+          schema:
+            type: string
         application/vnd.sdmx.schema+xml;version=3.0.0:
           schema:
             type: string
@@ -1025,7 +1028,7 @@ components:
         application/vnd.sdmx.metadata+xml;version=3.0.0:
           schema:
             type: string
-        application/vnd.sdmx.metadata+csv;version=1.0.0:
+        application/vnd.sdmx.metadata+csv;version=2.0.0:
           schema:
             type: string
         application/vnd.sdmx.genericmetadata+xml;version=2.1:
