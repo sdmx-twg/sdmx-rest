@@ -160,7 +160,9 @@ For example, a dataflow only references a data structure definition and, in addi
 
 The following media types can be used with *structure* queries:
 
-- **application/vnd.sdmx.structure+json;version=2.1.0**
+- **application/vnd.sdmx.structure+json;version=2.2.0**
+- application/vnd.sdmx.structure+xml;version=3.2.0
+- application/vnd.sdmx.structure+json;version=2.1.0
 - application/vnd.sdmx.structure+xml;version=3.1.0
 - application/vnd.sdmx.structure+json;version=2.0.0
 - application/vnd.sdmx.structure+xml;version=3.0.0
