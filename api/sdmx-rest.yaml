@@ -343,7 +343,10 @@ components:
     structureType:
       in: path
       name: structureType
-      description: The type of structural metadata (e.g. codelist, dataflow, etc.)
+      description: |
+        The type of structural metadata (e.g. codelist, dataflow, etc.)
+
+        `customtypescheme` and `namepersonalisationscheme` are deprecated in SDMX 3.2.
       required: true
       schema:
         type: string
@@ -372,6 +375,7 @@ components:
             customtypescheme,
             namepersonalisationscheme,
             vtlmappingscheme,
+            vtlexecution,
             valuelist,
             structuremap,
             representationmap,
@@ -387,7 +391,10 @@ components:
     itemSchemeType:
       in: path
       name: itemSchemeType
-      description: The type of item scheme (e.g. codelist, agencyscheme, etc.)
+      description: |
+        The type of item scheme (e.g. codelist, agencyscheme, etc.)
+
+        `customtypescheme` and `namepersonalisationscheme` are deprecated in SDMX 3.2.
       required: true
       schema:
         type: string
@@ -779,7 +786,8 @@ components:
               userdefinedoperatorscheme,
               customtypescheme,
               namepersonalisationscheme,
-              namealiasscheme,
+              vtlmappingscheme,
+              vtlexecution,
               valuelist,
               structuremap,
               representationmap,
