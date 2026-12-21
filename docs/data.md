@@ -85,10 +85,13 @@ The table below offers a few examples and how they should be interpreted.
 
 The following media types can be used with _data_ queries:
 
-- **application/vnd.sdmx.data+json;version=2.1.0**
+- **application/vnd.sdmx.data+json;version=2.2.0**
+- application/vnd.sdmx.data+xml;version=3.2.0
+- application/vnd.sdmx.data+csv;version=2.2.0;labels=[id|name|both];timeFormat=[original|normalized];keys=[none|obs|series|both]
+- application/vnd.sdmx.data+parquet;version=1.0.0
+- application/vnd.sdmx.data+json;version=2.1.0
 - application/vnd.sdmx.data+xml;version=3.1.0
 - application/vnd.sdmx.data+csv;version=2.1.0;labels=[id|name|both];timeFormat=[original|normalized];keys=[none|obs|series|both]
-- application/vnd.sdmx.data+parquet;version=1.0.0
 - application/vnd.sdmx.data+json;version=2.0.0
 - application/vnd.sdmx.data+xml;version=3.0.0
 - application/vnd.sdmx.data+csv;version=2.0.0;labels=[id|name|both];timeFormat=[original|normalized];keys=[none|obs|series|both]
@@ -121,7 +124,7 @@ Media type parameters other than `version` | No
 
 When a request for SDMX-Parquet contains a parameter or a filter that the service does not support with SDMX-Parquet:
 
-- if the `Accept` header also lists other acceptable media types (e.g. `application/vnd.sdmx.data+parquet;version=1.0.0, application/vnd.sdmx.data+csv;version=2.1.0;q=0.5`), the service should answer with the most preferred of them that can represent the result, following [HTTP content negotiation](content_negotiation.md);
+- if the `Accept` header also lists other acceptable media types (e.g. `application/vnd.sdmx.data+parquet;version=1.0.0, application/vnd.sdmx.data+csv;version=2.2.0;q=0.5`), the service should answer with the most preferred of them that can represent the result, following [HTTP content negotiation](content_negotiation.md);
 - otherwise, the service must return `406 Not Acceptable`, and the error message should name the unsupported parameter(s).
 
 When the query matches no data, the service returns `204 No Content`, without a Parquet file. Error responses never contain a Parquet file.
