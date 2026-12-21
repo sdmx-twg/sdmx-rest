@@ -27,7 +27,11 @@ Note: Mandatory parameters are highlighted in **bold**.
 
 The following media types can be used with *schema* queries:
 
-- **application/vnd.sdmx.schema+json;version=2.1.0**
+- **application/vnd.sdmx.schema+json;version=2.2.0**
+- application/vnd.sdmx.schema+xml;version=3.2.0
+- application/vnd.sdmx.structure+xml;version=3.2.0
+- application/vnd.sdmx.structure+json;version=2.2.0
+- application/vnd.sdmx.schema+json;version=2.1.0
 - application/vnd.sdmx.schema+xml;version=3.1.0
 - application/vnd.sdmx.structure+xml;version=3.1.0
 - application/vnd.sdmx.structure+json;version=2.1.0

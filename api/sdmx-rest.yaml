@@ -899,16 +899,25 @@ components:
     "200":
       description: OK
       content:
-        application/vnd.sdmx.data+json;version=2.1.0:
+        application/vnd.sdmx.data+json;version=2.2.0:
           schema:
             type: string
-        application/vnd.sdmx.data+csv;version=2.1.0:
+        application/vnd.sdmx.data+csv;version=2.2.0:
           schema:
             type: string
         application/vnd.sdmx.data+parquet;version=1.0.0:
           schema:
             type: string
             format: binary
+        application/vnd.sdmx.data+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.data+json;version=2.1.0:
+          schema:
+            type: string
+        application/vnd.sdmx.data+csv;version=2.1.0:
+          schema:
+            type: string
         application/vnd.sdmx.data+xml;version=3.1.0:
           schema:
             type: string
@@ -942,6 +951,18 @@ components:
     "200-schemas":
       description: OK
       content:
+        application/vnd.sdmx.schema+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.schema+json;version=2.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.structure+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.structure+json;version=2.2.0:
+          schema:
+            type: string
         application/vnd.sdmx.schema+xml;version=3.1.0:
           schema:
             type: string
@@ -952,6 +973,9 @@ components:
           schema:
             type: string
         application/vnd.sdmx.structure+json;version=2.1.0:
+          schema:
+            type: string
+        application/vnd.sdmx.schema+json;version=2.0.0:
           schema:
             type: string
         application/vnd.sdmx.schema+xml;version=3.0.0:
@@ -975,6 +999,12 @@ components:
     "200-struct":
       description: OK
       content:
+        application/vnd.sdmx.structure+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.structure+json;version=2.2.0:
+          schema:
+            type: string
         application/vnd.sdmx.structure+xml;version=3.1.0:
           schema:
             type: string
@@ -996,6 +1026,15 @@ components:
     "200-meta":
       description: OK
       content:
+        application/vnd.sdmx.metadata+json;version=2.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.metadata+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.metadata+csv;version=2.2.0:
+          schema:
+            type: string
         application/vnd.sdmx.metadata+json;version=2.1.0:
           schema:
             type: string
@@ -1011,7 +1050,7 @@ components:
         application/vnd.sdmx.metadata+xml;version=3.0.0:
           schema:
             type: string
-        application/vnd.sdmx.metadata+csv;version=1.0.0:
+        application/vnd.sdmx.metadata+csv;version=2.0.0:
           schema:
             type: string
         application/vnd.sdmx.genericmetadata+xml;version=2.1:
@@ -1024,6 +1063,9 @@ components:
       description: OK
       content:
         application/vnd.sdmx.registry+json;version=2.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.registry+xml;version=3.2.0:
           schema:
             type: string
         application/vnd.sdmx.registry+xml;version=3.1.0:
