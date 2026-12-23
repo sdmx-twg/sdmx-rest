@@ -33,7 +33,7 @@ For item schemes, an additional path parameter (itemID) is permissible.
 
 Parameter | Type | Description | Default | Multiple values?
 --- | --- | --- | --- | ---
-artefactType | One of the following types: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchy, hierarchyassociation, valuelist,  agencyscheme, dataproviderscheme, metadataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, metadataprovisionagreement, structuremap, representationmap, conceptschememap, categoryschememap, organisationschememap, reportingtaxonomymap, process, categorisation, dataconstraint, metadataconstraint, transformationscheme, rulesetscheme, userdefinedoperatorscheme, customtypescheme, namepersonalisationscheme, vtlmappingscheme, customstructuredefinition, or a namespaced custom structure class token of the form `{csd-agency}:{classtype}` (e.g. `imf:pivottable`, see [Custom structure definitions and their instances](#custom-structure-definitions-and-their-instances)) | The type of structural metadata to be returned. | * | No
+artefactType | One of the following types: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchy, hierarchyassociation, valuelist,  agencyscheme, dataproviderscheme, metadataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, metadataprovisionagreement, structuremap, representationmap, conceptschememap, categoryschememap, organisationschememap, reportingtaxonomymap, process, categorisation, dataconstraint, metadataconstraint, transformationscheme, rulesetscheme, userdefinedoperatorscheme, customtypescheme, namepersonalisationscheme, vtlmappingscheme, vtlexecution, customstructuredefinition, or a namespaced custom structure class token of the form `{csd-agency}:{classtype}` (e.g. `imf:pivottable`, see [Custom structure definitions and their instances](#custom-structure-definitions-and-their-instances)) | The type of structural metadata to be returned. | * | No
 agencyID | A string compliant with the SDMX *common:NestedNCNameIDType* | The agency maintaining the artefact to be returned. It is possible to set more than one agency, using `,` as separator (e.g. BIS,ECB). | * | Yes
 resourceID | A string compliant with the SDMX *common:IDType* | The id of the artefact to be returned. It is possible to set more than one id, using `,` as separator (e.g. CL_FREQ,CL_CONF_STATUS). | * | Yes
 version | A string compliant with the [SDMX *semantic versioning* rules](querying_versions.md) | The version of the artefact to be returned. It is possible to set more than one version, using `,` as separator (e.g. 1.0.0,2.1+.7). | ~ | Yes
@@ -41,6 +41,14 @@ itemID | A string compliant with the SDMX *common:NCNameIDType* for conceptschem
 detail | *String* | This attribute specifies the desired amount of information to be returned. For example, it is possible to instruct the web service to return only basic information about the maintainable artefact (i.e.: id, agency id, version and name). Most notably, items of item schemes will not be returned (for example, it will not return the codes in a code list query). Possible values are: <br> - `full`: all available information for all returned artefacts should be returned. Returned extended codelists are to be resolved, i.e. include all inherited codes, and must not include the CodelistExtension property. As the inherited codelists must be resolved, they should not be returned a second time as separated codelists.<br> - `allstubs`: Only the following information may be returned: identification information (id, agency, version), the artefact names, isExternalReference, and structureURL. In addition, isExternalReference **must** be set to true.<br> - `referencestubs`: same as full with the exception that referenced artefacts should be returned only as stubs.<br> - `allcompletestubs`: Only the following information may be returned: identification information (id, agency, version), the artefact names, descriptions and annotations (when available), isExternalReference, and structureURL. In addition, isExternalReference **must** be set to true.<br> - `referencecompletestubs`: same as full with the exception that referenced artefacts should be returned as complete stubs.<br> - `referencepartial`: same as full with the exception that referenced structures should only include items and/or components used by the artefact to be returned. For example, a concept scheme would only contain the concepts used in a DSD, and its isPartial flag would be set to true. Likewise, if a dataflow has been constrained, then the codelists referenced by the DSD referenced by the dataflow should only contain the codes referenced by the content constraint. <br> - `raw`: same as full with the exception that the returned extended codelists are not resolved and must include the CodelistExtension property, and if referenced codelists or descendants are to be returned then they include also all inherited codelists. | **full** | No
 references | *String* | This attribute instructs the web service to return (or not) the artefacts referenced by the artefact to be returned (for example, the code lists and concepts used by the data structure definition matching the query), as well as the artefacts that use the matching artefact (for example, the dataflows that use the data structure definition matching the query). Possible values are: <br> - `none` (no references will be returned), <br> - `parents` (the artefacts that use the artefact matching the query), <br> - `parentsandsiblings` (the artefacts that use the artefact matching the query, as well as the artefacts referenced by these artefacts), <br> - `ancestors` (the artefacts that use the artefact matching the query, up to any level), <br> - `children` (artefacts referenced by the artefact to be returned),  <br> -`descendants` (references of references, up to any level, will also be returned), <br> - `all` (the combination of parentsandsiblings and descendants). <br> - In addition, a `concrete type of resource` may also be used (for example, references=codelist). | **none** | Yes
 asOf | xs:dateTime | Retrieve the artefact as it was at the specified point in time (aka time travel). | | No
+
+### Notes about the VTL artefact types
+
+The VTL artefact types follow the *Transformations and Expressions* package of the SDMX Information Model, as simplified in SDMX 3.2:
+
+- `vtlexecution` is new in SDMX 3.2. A VTL Execution specifies how the data of the input VTL Data Sets of a transformation scheme are retrieved. It is a maintainable artefact but **not** an item scheme.
+- `vtlmappingscheme` returns the VTL mappings, i.e. `VtlDatasetMapping` (new in SDMX 3.2) and `VtlCodelistMapping`, as well as the deprecated `VtlDataflowMapping` and `VtlConceptMapping`.
+- `customtypescheme` and `namepersonalisationscheme` are **deprecated** in SDMX 3.2. They remain valid artefact types, so that the existing definitions can still be retrieved.
 
 ### Notes about using `itemID`
 
@@ -58,8 +66,8 @@ As mentioned, `itemID` can be used for item scheme queries only! These are:
 - transformationscheme
 - rulesetscheme
 - userdefinedoperatorscheme
-- customtypescheme
-- namepersonalisationscheme
+- customtypescheme (deprecated)
+- namepersonalisationscheme (deprecated)
 - vtlmappingscheme
 - custom structure instances whose custom structure definition has the *ItemScheme* base (e.g. `imf:glossary`, see below)
 
@@ -132,12 +140,12 @@ ConceptScheme | AgencyScheme, *Categorisation*, Codelist, *ConceptSchemeMap*, *D
 ConceptSchemeMap | AgencyScheme, *Categorisation*, ConceptScheme, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
 CustomStructureDefinition | AgencyScheme, *Categorisation*, *Custom structure instances*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
 CustomStructureInstance (e.g. `imf:pivottable`) | AgencyScheme, *Categorisation*, CustomStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, plus any artefact referenced by the instance's reference properties (e.g. Dataflow, Codelist), as declared in its custom structure definition
-CustomTypeScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TranformationScheme*
+CustomTypeScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TransformationScheme*
 DataConstraint | AgencyScheme, *Categorisation*, Dataflow, DataProviderScheme, DataStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, ProvisionAgreement
 DataConsumerScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *OrganisationSchemeMap*, *Process*
-Dataflow | AgencyScheme, *Categorisation*, *DataConstraint*, DataStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *ProvisionAgreement*, *ReportingTaxonomy*, *StructureMap*, *VtlMappingScheme*
+Dataflow | AgencyScheme, *Categorisation*, *DataConstraint*, DataStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *ProvisionAgreement*, *ReportingTaxonomy*, *StructureMap*, *VtlExecution*, *VtlMappingScheme*
 DataProviderScheme | AgencyScheme, *Categorisation*, *DataConstraint*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *OrganisationSchemeMap*, *Process*, *ProvisionAgreement*
-DataStructureDefinition | AgencyScheme, *Categorisation*, Codelist, ConceptScheme, *DataConstraint*, *Dataflow*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, MetadataStructureDefinition, *Process*, *StructureMap*, ValueList
+DataStructureDefinition | AgencyScheme, *Categorisation*, Codelist, ConceptScheme, *DataConstraint*, *Dataflow*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, MetadataStructureDefinition, *Process*, *StructureMap*, ValueList, *VtlMappingScheme*
 Hierarchy | AgencyScheme, *Categorisation*, Codelist, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
 HierarchyAssociation | All, *Categorisation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
 MetadataConstraint | AgencyScheme, *Categorisation*, *HierarchyAssociation*, ***Metadataflow***, MetadataProviderScheme, ***MetadataProvisionAgreement***, MetadataStructureDefinition, *Process*
@@ -145,20 +153,23 @@ Metadataflow | All, *Categorisation*, *HierarchyAssociation*, *MetadataConstrain
 MetadataProviderScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *MetadataConstraint*, *Metadataflow*, *MetadataProvisionAgreement*, *OrganisationSchemeMap*, *Process*
 MetadataProvisionAgreement | All, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *MetadataConstraint*, *Process*
 MetadataStructureDefinition | AgencyScheme, *Categorisation*, Codelist, ConceptScheme, *DataStructureDefinition*, *HierarchyAssociation*, *MetadataConstraint*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, ValueList
-NamePersonalisationScheme | AgencyScheme, *Categorisation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TranformationScheme*
+NamePersonalisationScheme | AgencyScheme, *Categorisation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TransformationScheme*
 OrganisationSchemeMap | AgencyScheme, *Categorisation*, DataConsumerScheme, DataProviderScheme, *HierarchyAssociation*, *Metadataflow*, MetadataProviderScheme, *MetadataProvisionAgreement*, OrganisationUnitScheme, *Process*
 OrganisationUnitScheme | AgencyScheme, *Categorisation*, *Metadataflow*, *MetadataProvisionAgreement*, *OrganisationSchemeMap*, *Process*
 Process | All, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*
-ProvisionAgreement | AgencyScheme, *Categorisation*, *DataConstraint*, Dataflow, DataProviderScheme, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
+ProvisionAgreement | AgencyScheme, *Categorisation*, *DataConstraint*, Dataflow, DataProviderScheme, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *VtlExecution*, *VtlMappingScheme*
 ReportingTaxonomy | AgencyScheme, *Categorisation*, *CategorySchemeMap*, *HierarchyAssociation*, Dataflow, ***Metadataflow***, *MetadataProvisionAgreement*, *Process*, *ReportingTaxonomyMap*
 ReportingTaxonomyMap | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, ReportingTaxonomy
 RepresentationMap | AgencyScheme, *Categorisation*, Codelist, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, ValueList
-RulesetScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TranformationScheme*, VtlMappingScheme
+RulesetScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TransformationScheme*, VtlMappingScheme
 StructureMap | AgencyScheme, *Categorisation*, Dataflow, DataStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
-TranformationScheme | AgencyScheme, *Categorisation*, CustomTypeScheme, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, NamePersonalisationScheme, *Process*, RulesetScheme, UserDefinedOperatorScheme, VtlMappingScheme
-UserDefinedOperatorScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TranformationScheme*, VtlMappingScheme
+TransformationScheme | AgencyScheme, *Categorisation*, CustomTypeScheme, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, NamePersonalisationScheme, *Process*, RulesetScheme, UserDefinedOperatorScheme, *VtlExecution*, VtlMappingScheme
+UserDefinedOperatorScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TransformationScheme*, VtlMappingScheme
 ValueList | AgencyScheme, *Categorisation*, *ConceptScheme*, *DataStructureDefinition*, *Metadataflow*, *MetadataProvisionAgreement*, *MetadataStructureDefinition*, *Process*, *RepresentationMap*
-VtlMappingScheme | AgencyScheme, *Categorisation*, Codelist, ConceptScheme, Dataflow, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *RulesetScheme*, *TranformationScheme*, *UserDefinedOperatorScheme*
+VtlExecution | AgencyScheme, *Categorisation*, Dataflow, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, ProvisionAgreement, TransformationScheme, VtlMappingScheme
+VtlMappingScheme | AgencyScheme, *Categorisation*, Codelist, ConceptScheme, Dataflow, DataStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, ProvisionAgreement, *RulesetScheme*, *TransformationScheme*, *UserDefinedOperatorScheme*, *VtlExecution*
+
+The CustomTypeScheme and the NamePersonalisationScheme are deprecated in SDMX 3.2, and so are the references from the RulesetScheme and the UserDefinedOperatorScheme to the VtlMappingScheme, and from the VtlMappingScheme to the ConceptScheme. They are still listed above, as the definitions based on them remain valid.
 
 Also, when returning only partial references (via `referencepartial`), the filtering applies to any dependency, regardless of its level. The table below describes the impact of using `referencepartial` on the referenced item schemes.
 

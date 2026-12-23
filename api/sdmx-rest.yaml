@@ -349,6 +349,8 @@ components:
         Instances of custom structure definitions are addressed using a namespaced type token of the form `{csd-agency}:{classtype}`,
         where `{csd-agency}` is the lower case, period-separated agency path of the agency maintaining the custom structure definition,
         and `{classtype}` is the lower case class name defined by that custom structure definition (e.g. `imf:pivottable`).
+
+        `customtypescheme` and `namepersonalisationscheme` are deprecated in SDMX 3.2.
       required: true
       schema:
         anyOf:
@@ -378,6 +380,7 @@ components:
                 customtypescheme,
                 namepersonalisationscheme,
                 vtlmappingscheme,
+                vtlexecution,
                 valuelist,
                 structuremap,
                 representationmap,
@@ -401,6 +404,8 @@ components:
 
         Instances of item scheme based custom structure definitions are addressed using a namespaced type token of the form
         `{csd-agency}:{classtype}` (e.g. `imf:glossary`); see the structureType parameter for details.
+
+        `customtypescheme` and `namepersonalisationscheme` are deprecated in SDMX 3.2.
       required: true
       schema:
         anyOf:
@@ -798,7 +803,8 @@ components:
                   userdefinedoperatorscheme,
                   customtypescheme,
                   namepersonalisationscheme,
-                  namealiasscheme,
+                  vtlmappingscheme,
+                  vtlexecution,
                   valuelist,
                   structuremap,
                   representationmap,
