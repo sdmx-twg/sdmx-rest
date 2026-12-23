@@ -87,7 +87,7 @@ These queries enable clients to request all metadata sets which are reported aga
 
 Parameter | Type | Description | Default | Multiple values?
 --- | --- | --- | --- | ---
-artefactType | One of the following types: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchy, hierarchyassociation, valuelist, organisationscheme, agencyscheme, dataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, structuremap, representationmap, conceptschememap,categoryschememap, organisationschememap, process, categorisation, dataconstraint, metadataconstraint, transformationscheme, rulesetscheme, userdefinedoperatorscheme, customtypescheme, namepersonalisationscheme, vtlmappingscheme, vtlexecution | The type of structural metadata to be returned. | * | No
+artefactType | One of the following types: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchy, hierarchyassociation, valuelist, organisationscheme, agencyscheme, dataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, structuremap, representationmap, conceptschememap,categoryschememap, organisationschememap, process, categorisation, dataconstraint, metadataconstraint, transformationscheme, rulesetscheme, userdefinedoperatorscheme, customtypescheme, namepersonalisationscheme, vtlmappingscheme, vtlexecution, customstructuredefinition, or a namespaced custom structure class token of the form `{csd-agency}:{classtype}` (e.g. `imf:pivottable`, see [structure queries](structures.md#custom-structure-definitions-and-their-instances)) | The type of structural metadata to be returned. | * | No
 agencyID | A string compliant with the SDMX _common:NCNameIDType_ | The agency maintaining the artefact to be returned. It is possible to set more than one agency, using `,` as separator (e.g. BIS,ECB). | * | Yes
 resourceID | A string compliant with the SDMX _common:IDType_ | The id of the artefact to be returned. It is possible to set more than one id, using `,` as separator (e.g. CL_FREQ,CL_CONF_STATUS). | * | Yes
 version | A string compliant with the SDMX _semantic versioning_ rules | The version of the artefact to be returned. It is possible to set more than one version, using `,` as separator (e.g. 1.0.0,2.1.7). | ~ | Yes
@@ -116,7 +116,10 @@ asOf | xs:dateTime | Retrieve the metadata sets as they were at the specified po
 
 The following media types can be used with _reference metadata_ queries:
 
-- **application/vnd.sdmx.metadata+json;version=2.1.0**
+- **application/vnd.sdmx.metadata+json;version=2.2.0**
+- application/vnd.sdmx.metadata+xml;version=3.2.0
+- application/vnd.sdmx.metadata+csv;version=2.2.0
+- application/vnd.sdmx.metadata+json;version=2.1.0
 - application/vnd.sdmx.metadata+xml;version=3.1.0
 - application/vnd.sdmx.metadata+csv;version=2.1.0
 - application/vnd.sdmx.metadata+json;version=2.0.0

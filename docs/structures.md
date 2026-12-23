@@ -33,13 +33,13 @@ For item schemes, an additional path parameter (itemID) is permissible.
 
 Parameter | Type | Description | Default | Multiple values?
 --- | --- | --- | --- | ---
-artefactType | One of the following types: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchy, hierarchyassociation, valuelist,  agencyscheme, dataproviderscheme, metadataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, metadataprovisionagreement, structuremap, representationmap, conceptschememap, categoryschememap, organisationschememap, reportingtaxonomymap, process, categorisation, dataconstraint, metadataconstraint, transformationscheme, rulesetscheme, userdefinedoperatorscheme, customtypescheme, namepersonalisationscheme, vtlmappingscheme, vtlexecution | The type of structural metadata to be returned. | * | No
+artefactType | One of the following types: datastructure, metadatastructure, categoryscheme, conceptscheme, codelist, hierarchy, hierarchyassociation, valuelist,  agencyscheme, dataproviderscheme, metadataproviderscheme, dataconsumerscheme, organisationunitscheme, dataflow, metadataflow, reportingtaxonomy, provisionagreement, metadataprovisionagreement, structuremap, representationmap, conceptschememap, categoryschememap, organisationschememap, reportingtaxonomymap, process, categorisation, dataconstraint, metadataconstraint, transformationscheme, rulesetscheme, userdefinedoperatorscheme, customtypescheme, namepersonalisationscheme, vtlmappingscheme, vtlexecution, customstructuredefinition, or a namespaced custom structure class token of the form `{csd-agency}:{classtype}` (e.g. `imf:pivottable`, see [Custom structure definitions and their instances](#custom-structure-definitions-and-their-instances)) | The type of structural metadata to be returned. | * | No
 agencyID | A string compliant with the SDMX *common:NestedNCNameIDType* | The agency maintaining the artefact to be returned. It is possible to set more than one agency, using `,` as separator (e.g. BIS,ECB). | * | Yes
 resourceID | A string compliant with the SDMX *common:IDType* | The id of the artefact to be returned. It is possible to set more than one id, using `,` as separator (e.g. CL_FREQ,CL_CONF_STATUS). | * | Yes
 version | A string compliant with the [SDMX *semantic versioning* rules](querying_versions.md) | The version of the artefact to be returned. It is possible to set more than one version, using `,` as separator (e.g. 1.0.0,2.1+.7). | ~ | Yes
 itemID | A string compliant with the SDMX *common:NCNameIDType* for conceptscheme and agencyscheme, any type for valuelist or with the SDMX *common:NestedIDType* in all other cases | The id of the item to be returned. It is possible to set more than one id, using `,` as separator (e.g. A,Q,M). **This parameter is valid for item schemes only** | * | Yes
-detail | *String* | This attribute specifies the desired amount of information to be returned. For example, it is possible to instruct the web service to return only basic information about the maintainable artefact (i.e.: id, agency id, version and name). Most notably, items of item schemes will not be returned (for example, it will not return the codes in a code list query). Possible values are: (1) `full`: all available information for all returned artefacts should be returned. Returned extended codelists are to be resolved, i.e. include all inherited codes, and must not include the CodelistExtension property. As the inherited codelists must be resolved, they should not be returned a second time as separated codelists. (2) `allstubs`: all returned artefacts should be returned as stubs, i.e. only containing identification information and the artefacts' name. (3) `referencestubs`: same as full with the exception that referenced artefacts should be returned only as stubs, i.e. only containing identification information and the artefacts' name. (4) `allcompletestubs`: all returned artefacts should be returned as complete stubs, i.e. only containing identification information, the artefacts' name, description and annotations. (5) `referencecompletestubs`: same as full with the exception that referenced artefacts should be returned as complete stubs, i.e. only containing identification information, the artefacts' name, description and annotations. (6) `referencepartial`: same as full with the exception that referenced item schemes should only include items used by the artefact to be returned. For example, a concept scheme would only contain the concepts used in a DSD, and its isPartial flag would be set to true. Likewise, if a dataflow has been constrained, then the codelists referenced by the DSD referenced by the dataflow should only contain the codes referenced by the content constraint. (7) `raw`: same as full with the exception that the returned extended codelists are not resolved and must include the CodelistExtension property, and if referenced codelists or descendants are to be returned then they include also all inherited codelists. | **full** | No
-references | *String* | This attribute instructs the web service to return (or not) the artefacts referenced by the artefact to be returned (for example, the code lists and concepts used by the data structure definition matching the query), as well as the artefacts that use the matching artefact (for example, the dataflows that use the data structure definition matching the query). Possible values are: `none` (no references will be returned), `parents` (the artefacts that use the artefact matching the query), `parentsandsiblings` (the artefacts that use the artefact matching the query, as well as the artefacts referenced by these artefacts), `ancestors` (the artefacts that use the artefact matching the query, up to any level), `children` (artefacts referenced by the artefact to be returned), `descendants` (references of references, up to any level, will also be returned), `all` (the combination of parentsandsiblings and descendants). In addition, a `concrete type of resource` may also be used (for example, references=codelist). | **none** | Yes
+detail | *String* | This attribute specifies the desired amount of information to be returned. For example, it is possible to instruct the web service to return only basic information about the maintainable artefact (i.e.: id, agency id, version and name). Most notably, items of item schemes will not be returned (for example, it will not return the codes in a code list query). Possible values are: <br> - `full`: all available information for all returned artefacts should be returned. Returned extended codelists are to be resolved, i.e. include all inherited codes, and must not include the CodelistExtension property. As the inherited codelists must be resolved, they should not be returned a second time as separated codelists.<br> - `allstubs`: Only the following information may be returned: identification information (id, agency, version), the artefact names, isExternalReference, and structureURL. In addition, isExternalReference **must** be set to true.<br> - `referencestubs`: same as full with the exception that referenced artefacts should be returned only as stubs.<br> - `allcompletestubs`: Only the following information may be returned: identification information (id, agency, version), the artefact names, descriptions and annotations (when available), isExternalReference, and structureURL. In addition, isExternalReference **must** be set to true.<br> - `referencecompletestubs`: same as full with the exception that referenced artefacts should be returned as complete stubs.<br> - `referencepartial`: same as full with the exception that referenced structures should only include items and/or components used by the artefact to be returned. For example, a concept scheme would only contain the concepts used in a DSD, and its isPartial flag would be set to true. Likewise, if a dataflow has been constrained, then the codelists referenced by the DSD referenced by the dataflow should only contain the codes referenced by the content constraint. <br> - `raw`: same as full with the exception that the returned extended codelists are not resolved and must include the CodelistExtension property, and if referenced codelists or descendants are to be returned then they include also all inherited codelists. | **full** | No
+references | *String* | This attribute instructs the web service to return (or not) the artefacts referenced by the artefact to be returned (for example, the code lists and concepts used by the data structure definition matching the query), as well as the artefacts that use the matching artefact (for example, the dataflows that use the data structure definition matching the query). Possible values are: <br> - `none` (no references will be returned), <br> - `parents` (the artefacts that use the artefact matching the query), <br> - `parentsandsiblings` (the artefacts that use the artefact matching the query, as well as the artefacts referenced by these artefacts), <br> - `ancestors` (the artefacts that use the artefact matching the query, up to any level), <br> - `children` (artefacts referenced by the artefact to be returned),  <br> -`descendants` (references of references, up to any level, will also be returned), <br> - `all` (the combination of parentsandsiblings and descendants). <br> - In addition, a `concrete type of resource` may also be used (for example, references=codelist). | **none** | Yes
 asOf | xs:dateTime | Retrieve the artefact as it was at the specified point in time (aka time travel). | | No
 
 ### Notes about the VTL artefact types
@@ -69,6 +69,7 @@ As mentioned, `itemID` can be used for item scheme queries only! These are:
 - customtypescheme (deprecated)
 - namepersonalisationscheme (deprecated)
 - vtlmappingscheme
+- custom structure instances whose custom structure definition has the *ItemScheme* base (e.g. `imf:glossary`, see below)
 
 Although it is not following the *item scheme* pattern, the *valuelist* is also a collection, i.e. a collection of values.
 
@@ -101,6 +102,29 @@ While most Item Schemes are flat, hence the above table is easy to interpret, fo
 
 Further to the above, the reference resolution mechanism will be applied to all items returned. For example, querying for a category which has two ancestors in the hierarchy of the category scheme, will result into returning three categories (the requested one and its ancestors), as well as all references of those three categories.
 
+### Custom structure definitions and their instances
+
+A *custom structure definition* (CSD) defines a new structure type (a *class*) which does not exist in the SDMX Information Model, for example a PivotTable. The definition itself is a maintainable artefact and is queried with the `customstructuredefinition` artefact type, like any other structure:
+
+        https://ws-entry-point/structure/customstructuredefinition/IMF/PIVOT_TABLE/1.0.0
+
+A *custom structure instance* (CSI) is an instance of metadata, which conforms to the rules defined by the CSD.  The CSI is also a maintainable artefact, and are addressed with a **namespaced artefact type token** of the form `{csd-agency}:{classname}`:
+
+        https://ws-entry-point/structure/imf:pivottable/OECD/POP_SEX_AGE/1.0.0
+
+- `{csd-agency}` is the agency path of the agency **maintaining the custom structure definition**, in lower case, with `.` separating an agency from a sub-agency (e.g. `imf.sta:pivottable`). The *agency* prefix to the class name is required because class names are only unique within the namespace of the agency that defines them.
+- `{classname}` is the class name defined by the custom structure definition, in lower case (matching against the definition's classType is case-insensitive).
+- The remaining path parameters (`agencyID`, `resourceID`, `version`) identify the **instance** and behave exactly as for any other artefact type, including wildcards, multiple values and version forms.
+
+The class token does not carry the version of the custom structure definition: the returned instance identifies the exact definition version it conforms to through its mandatory CustomStructureDefinition reference.
+
+The catch-all artefact type (`*`) includes custom structure definitions **and all custom structure instances**.
+
+References work as for every other artefact type, with no special rules. An instance references its custom structure definition (as well as any artefact referenced by its reference properties), so:
+
+- querying an instance with `references=children` also returns the custom structure definition it conforms to (and the other artefacts it references, e.g. a dataflow);
+- querying a custom structure definition with `references=parents` also returns the instances that conform to it.
+
 ### Applicability and meaning of references (including referencepartial)
 
 The table below lists the 1st level artefacts (one level up, one level down) that will be returned if the references parameter is set to `all`. Artefacts referenced by the matching artefact are displayed in regular style, artefacts that reference the matching artefact are displayed in *Italic* and artefacts that can both reference and be referenced by the matching artefact are displayed in ***bold italic***.
@@ -114,6 +138,8 @@ CategorySchemeMap | AgencyScheme, *Categorisation*, CategoryScheme, *HierarchyAs
 Codelist | AgencyScheme, *Categorisation*, ***Codelist***, *ConceptScheme*, *DataStructureDefinition*, *Hierarchy*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *MetadataStructureDefinition*, *Process*, *RepresentationMap*, *VtlMappingScheme*
 ConceptScheme | AgencyScheme, *Categorisation*, Codelist, *ConceptSchemeMap*, *DataStructureDefinition*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *MetadataStructureDefinition*, *Process*, *VtlMappingScheme*
 ConceptSchemeMap | AgencyScheme, *Categorisation*, ConceptScheme, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
+CustomStructureDefinition | AgencyScheme, *Categorisation*, *Custom structure instances*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*
+CustomStructureInstance (e.g. `imf:pivottable`) | AgencyScheme, *Categorisation*, CustomStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, plus any artefact referenced by the instance's reference properties (e.g. Dataflow, Codelist), as declared in its custom structure definition
 CustomTypeScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, *TransformationScheme*
 DataConstraint | AgencyScheme, *Categorisation*, Dataflow, DataProviderScheme, DataStructureDefinition, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *Process*, ProvisionAgreement
 DataConsumerScheme | AgencyScheme, *Categorisation*, *HierarchyAssociation*, *Metadataflow*, *MetadataProvisionAgreement*, *OrganisationSchemeMap*, *Process*
@@ -171,7 +197,9 @@ For example, a dataflow only references a data structure definition and, in addi
 
 The following media types can be used with *structure* queries:
 
-- **application/vnd.sdmx.structure+json;version=2.1.0**
+- **application/vnd.sdmx.structure+json;version=2.2.0**
+- application/vnd.sdmx.structure+xml;version=3.2.0
+- application/vnd.sdmx.structure+json;version=2.1.0
 - application/vnd.sdmx.structure+xml;version=3.1.0
 - application/vnd.sdmx.structure+json;version=2.0.0
 - application/vnd.sdmx.structure+xml;version=3.0.0
@@ -207,3 +235,15 @@ The default format is highlighted in **bold**. For media types of previous SDMX 
 - To retrieve the latest version of the CL_FREQ codelists maintained by the BIS or the ECB:
 
         https://ws-entry-point/structure/codelist/BIS,ECB/CL_FREQ
+
+- To retrieve version 1.0.0 of the PivotTable custom structure instance with id POP_SEX_AGE maintained by the OECD (PivotTable being a class defined by the custom structure definition maintained by the IMF), together with the custom structure definition it conforms to and the dataflow it references:
+
+        https://ws-entry-point/structure/imf:pivottable/OECD/POP_SEX_AGE/1.0.0?references=children
+
+- To retrieve version 1.0.0 of the PIVOT_TABLE custom structure definition maintained by the IMF, together with the instances that conform to it:
+
+        https://ws-entry-point/structure/customstructuredefinition/IMF/PIVOT_TABLE/1.0.0?references=parents
+
+- To retrieve the term GDP_PC (a child of the term GDP) from the latest version of the STAT_GLOSSARY custom structure instance maintained by the ECB (Glossary being an item scheme based class defined by the custom structure definition maintained by the IMF):
+
+        https://ws-entry-point/structure/imf:glossary/ECB/STAT_GLOSSARY/+/GDP.GDP_PC

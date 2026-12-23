@@ -1,9 +1,9 @@
 openapi: 3.0.0
 info:
-  version: '2.2.2'
-  title: 'SDMX RESTful API, v2.2.2'
+  version: '2.3.0'
+  title: 'SDMX RESTful API, v2.3.0'
   description: |
-    The RESTful API for SDMX 3.1.
+    The RESTful API for SDMX 3.2.
     
     For additional information, check the [documentation](https://github.com/sdmx-twg/sdmx-rest/blob/master/doc/index.md).
 servers:
@@ -344,78 +344,92 @@ components:
       in: path
       name: structureType
       description: |
-        The type of structural metadata (e.g. codelist, dataflow, etc.)
+        The type of structural metadata (e.g. codelist, dataflow, etc.).
+
+        Instances of custom structure definitions are addressed using a namespaced type token of the form `{csd-agency}:{classtype}`,
+        where `{csd-agency}` is the lower case, period-separated agency path of the agency maintaining the custom structure definition,
+        and `{classtype}` is the lower case class name defined by that custom structure definition (e.g. `imf:pivottable`).
 
         `customtypescheme` and `namepersonalisationscheme` are deprecated in SDMX 3.2.
       required: true
       schema:
-        type: string
-        enum: [
-            datastructure,
-            metadatastructure,
-            dataflow,
-            metadataflow,
-            provisionagreement,
-            process,
-            categorisation,
-            dataconstraint,
-            metadataconstraint,
-            conceptscheme,
-            codelist,
-            categoryscheme,
-            hierarchy,
-            hierarchyassociation,
-            agencyscheme,
-            dataproviderscheme,
-            dataconsumerscheme,
-            organisationunitscheme,
-            transformationscheme,
-            rulesetscheme,
-            userdefinedoperatorscheme,
-            customtypescheme,
-            namepersonalisationscheme,
-            vtlmappingscheme,
-            vtlexecution,
-            valuelist,
-            structuremap,
-            representationmap,
-            conceptschememap,
-            categoryschememap,
-            organisationschememap,
-            reportingtaxonomymap,
-            metadataproviderscheme,
-            reportingtaxonomy,
-            metadataprovisionagreement,
-            "*"
-          ]
+        anyOf:
+          - type: string
+            enum: [
+                datastructure,
+                metadatastructure,
+                dataflow,
+                metadataflow,
+                provisionagreement,
+                process,
+                categorisation,
+                dataconstraint,
+                metadataconstraint,
+                conceptscheme,
+                codelist,
+                categoryscheme,
+                hierarchy,
+                hierarchyassociation,
+                agencyscheme,
+                dataproviderscheme,
+                dataconsumerscheme,
+                organisationunitscheme,
+                transformationscheme,
+                rulesetscheme,
+                userdefinedoperatorscheme,
+                customtypescheme,
+                namepersonalisationscheme,
+                vtlmappingscheme,
+                vtlexecution,
+                valuelist,
+                structuremap,
+                representationmap,
+                conceptschememap,
+                categoryschememap,
+                organisationschememap,
+                reportingtaxonomymap,
+                metadataproviderscheme,
+                reportingtaxonomy,
+                metadataprovisionagreement,
+                customstructuredefinition,
+                "*"
+              ]
+          - type: string
+            pattern: '^[a-z][a-z\d_-]*(\.[a-z][a-z\d_-]*)*:[a-z][a-z\d]*$'
     itemSchemeType:
       in: path
       name: itemSchemeType
       description: |
-        The type of item scheme (e.g. codelist, agencyscheme, etc.)
+        The type of item scheme (e.g. codelist, agencyscheme, etc.).
+
+        Instances of item scheme based custom structure definitions are addressed using a namespaced type token of the form
+        `{csd-agency}:{classtype}` (e.g. `imf:glossary`); see the structureType parameter for details.
 
         `customtypescheme` and `namepersonalisationscheme` are deprecated in SDMX 3.2.
       required: true
       schema:
-        type: string
-        enum:
-          [
-            conceptscheme,
-            codelist,
-            categoryscheme,
-            agencyscheme,
-            dataproviderscheme,
-            dataconsumerscheme,
-            organisationunitscheme,
-            transformationscheme,
-            rulesetscheme,
-            userdefinedoperatorscheme,
-            customtypescheme,
-            namepersonalisationscheme,
-            vtlmappingscheme,
-            valuelist,
-            "*"
-          ]
+        anyOf:
+          - type: string
+            enum:
+              [
+                conceptscheme,
+                codelist,
+                categoryscheme,
+                agencyscheme,
+                dataproviderscheme,
+                dataconsumerscheme,
+                organisationunitscheme,
+                transformationscheme,
+                rulesetscheme,
+                userdefinedoperatorscheme,
+                customtypescheme,
+                namepersonalisationscheme,
+                vtlmappingscheme,
+                valuelist,
+                "*"
+              ]
+          - type: string
+            pattern: '^[a-z][a-z\d_-]*(\.[a-z][a-z\d_-]*)*:[a-z][a-z\d]*$'
     context:
       in: path
       name: context
@@ -745,57 +759,63 @@ components:
       in: query
       name: references
       description: |
-        Instructs the web service to return (or not) the artefacts referenced by the artefact to be returned (for example, the code lists and concepts used by the data structure definition matching the query), 
+        Instructs the web service to return (or not) the artefacts referenced by the artefact to be returned (for example, the code lists and concepts used by the data structure definition matching the query),
         as well as the artefacts that use the matching artefact (for example, the dataflows that use the data structure definition matching the query).
+
+        A concrete type of resource may also be used, including the namespaced type token of instances of a custom structure definition (e.g. `imf:pivottable`).
       required: false
       schema:
         type: array
         items:
-          type: string
-          enum:
-            [
-              none,
-              parents,
-              parentsandsiblings,
-              ancestors,
-              children,
-              descendants,
-              all,
-              datastructure,
-              metadatastructure,
-              categoryscheme,
-              conceptscheme,
-              codelist,
-              hierarchy,
-              hierarchyassociation,
-              agencyscheme,
-              dataproviderscheme,
-              dataconsumerscheme,
-              organisationunitscheme,
-              dataflow,
-              metadataflow,
-              reportingtaxonomy,
-              provisionagreement,
-              structureset,
-              process,
-              categorisation,
-              dataconstraint,
-              metadataconstraint,
-              transformationscheme,
-              rulesetscheme,
-              userdefinedoperatorscheme,
-              customtypescheme,
-              namepersonalisationscheme,
-              vtlmappingscheme,
-              vtlexecution,
-              valuelist,
-              structuremap,
-              representationmap,
-              conceptschememap,
-              categoryschememap,
-              organisationschememap,
-              reportingtaxonomymap
-            ]
+          anyOf:
+            - type: string
+              enum:
+                [
+                  none,
+                  parents,
+                  parentsandsiblings,
+                  ancestors,
+                  children,
+                  descendants,
+                  all,
+                  datastructure,
+                  metadatastructure,
+                  categoryscheme,
+                  conceptscheme,
+                  codelist,
+                  hierarchy,
+                  hierarchyassociation,
+                  agencyscheme,
+                  dataproviderscheme,
+                  dataconsumerscheme,
+                  organisationunitscheme,
+                  dataflow,
+                  metadataflow,
+                  reportingtaxonomy,
+                  provisionagreement,
+                  structureset,
+                  process,
+                  categorisation,
+                  dataconstraint,
+                  metadataconstraint,
+                  transformationscheme,
+                  rulesetscheme,
+                  userdefinedoperatorscheme,
+                  customtypescheme,
+                  namepersonalisationscheme,
+                  vtlmappingscheme,
+                  vtlexecution,
+                  valuelist,
+                  structuremap,
+                  representationmap,
+                  conceptschememap,
+                  categoryschememap,
+                  organisationschememap,
+                  reportingtaxonomymap,
+                  customstructuredefinition
+                ]
+            - type: string
+              pattern: '^[a-z][a-z\d_-]*(\.[a-z][a-z\d_-]*)*:[a-z][a-z\d]*$'
           default: none
       style: form
       explode: false
@@ -885,16 +905,25 @@ components:
     "200":
       description: OK
       content:
-        application/vnd.sdmx.data+json;version=2.1.0:
+        application/vnd.sdmx.data+json;version=2.2.0:
           schema:
             type: string
-        application/vnd.sdmx.data+csv;version=2.1.0:
+        application/vnd.sdmx.data+csv;version=2.2.0:
           schema:
             type: string
         application/vnd.sdmx.data+parquet;version=1.0.0:
           schema:
             type: string
             format: binary
+        application/vnd.sdmx.data+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.data+json;version=2.1.0:
+          schema:
+            type: string
+        application/vnd.sdmx.data+csv;version=2.1.0:
+          schema:
+            type: string
         application/vnd.sdmx.data+xml;version=3.1.0:
           schema:
             type: string
@@ -928,6 +957,18 @@ components:
     "200-schemas":
       description: OK
       content:
+        application/vnd.sdmx.schema+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.schema+json;version=2.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.structure+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.structure+json;version=2.2.0:
+          schema:
+            type: string
         application/vnd.sdmx.schema+xml;version=3.1.0:
           schema:
             type: string
@@ -938,6 +979,9 @@ components:
           schema:
             type: string
         application/vnd.sdmx.structure+json;version=2.1.0:
+          schema:
+            type: string
+        application/vnd.sdmx.schema+json;version=2.0.0:
           schema:
             type: string
         application/vnd.sdmx.schema+xml;version=3.0.0:
@@ -961,6 +1005,12 @@ components:
     "200-struct":
       description: OK
       content:
+        application/vnd.sdmx.structure+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.structure+json;version=2.2.0:
+          schema:
+            type: string
         application/vnd.sdmx.structure+xml;version=3.1.0:
           schema:
             type: string
@@ -982,6 +1032,15 @@ components:
     "200-meta":
       description: OK
       content:
+        application/vnd.sdmx.metadata+json;version=2.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.metadata+xml;version=3.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.metadata+csv;version=2.2.0:
+          schema:
+            type: string
         application/vnd.sdmx.metadata+json;version=2.1.0:
           schema:
             type: string
@@ -997,7 +1056,7 @@ components:
         application/vnd.sdmx.metadata+xml;version=3.0.0:
           schema:
             type: string
-        application/vnd.sdmx.metadata+csv;version=1.0.0:
+        application/vnd.sdmx.metadata+csv;version=2.0.0:
           schema:
             type: string
         application/vnd.sdmx.genericmetadata+xml;version=2.1:
@@ -1010,6 +1069,9 @@ components:
       description: OK
       content:
         application/vnd.sdmx.registry+json;version=2.2.0:
+          schema:
+            type: string
+        application/vnd.sdmx.registry+xml;version=3.2.0:
           schema:
             type: string
         application/vnd.sdmx.registry+xml;version=3.1.0:
